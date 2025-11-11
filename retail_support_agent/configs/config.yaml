@@ -1,0 +1,67 @@
+# Retail Support Agent Configuration
+
+# LLM Settings
+llm:
+  model: "gpt-4o-mini"  # Options: gpt-4o-mini, gpt-4, gpt-3.5-turbo
+  temperature: 0.7
+  max_tokens: 1000
+
+# Embedding Settings
+embeddings:
+  model: "text-embedding-3-small"  # OpenAI embedding model
+  # Alternative: sentence-transformers/all-MiniLM-L6-v2 (local)
+
+# Vector Store Settings
+vector_store:
+  type: "chroma"  # Options: chroma, faiss
+  persist_directory: "./data/chroma_db"
+  collection_name: "retail_knowledge"
+  chunk_size: 1000
+  chunk_overlap: 200
+  search_k: 5  # Number of documents to retrieve
+
+# Agent Settings
+agent:
+  max_iterations: 5
+  verbose: false
+  memory_type: "buffer"  # Options: buffer, summary, window
+  max_memory_length: 10
+
+# Tool Settings
+tools:
+  product_search:
+    enabled: true
+    max_results: 5
+
+  check_order_status:
+    enabled: true
+
+  process_return:
+    enabled: true
+    return_window_days: 30
+
+  get_product_reviews:
+    enabled: true
+    max_reviews: 5
+
+# Evaluation Settings
+evaluation:
+  ragas:
+    metrics:
+      - faithfulness
+      - answer_relevancy
+      - context_precision
+      - context_recall
+    test_size: 10
+
+# UI Settings
+streamlit:
+  page_title: "Retail Support Agent"
+  page_icon: "🛍️"
+  layout: "wide"
+  theme: "light"
+
+# Logging
+logging:
+  level: "INFO"  # Options: DEBUG, INFO, WARNING, ERROR
+  format: "<green>{time:HH:mm:ss}</green> | {level} | {message}"
